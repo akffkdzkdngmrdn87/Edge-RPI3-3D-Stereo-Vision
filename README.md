@@ -34,8 +34,8 @@
 3D 투영 매트릭스 변환 시 발생하는 Z축 역전 오류를 방지하기 위해, 기하학적 비례 수식($Z = f \cdot B / d$)을 직접 구현하고 실측 기반의 상수를 적용하여 측정 정밀도를 개선하였습니다.
 
 <p align="center">
-  <img src="doc/비교.jpeg" width="700" alt="Stereo Calibration">
-  <br><em>그림 2. 좌/우 카메라 에피폴라 기하학 정렬(Rectification) 뷰</em>
+  <img src="doc/비교.jpeg" width="700" alt="Chessboard Capture from Left and Right Cameras">
+  <br><em>그림 2. 좌/우 카메라의 체스보드 동시 촬영 화면</em>
 </p>
 
 ### 3.3 데이터 안정화 필터링
