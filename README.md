@@ -4,7 +4,7 @@
 [![Platform](https://img.shields.io/badge/platform-Raspberry_Pi_3-red.svg)](https://www.raspberrypi.org/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.x-orange.svg)](https://opencv.org/)
-[![DOI](https://zenodo.org/badge/1260047447.svg)](https://doi.org/10.5281/zenodo.21930182)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25333029.svg)](https://doi.org/10.5281/zenodo.25333029)
 
 ## 1. 프로젝트 개요 (Project Overview)
 
