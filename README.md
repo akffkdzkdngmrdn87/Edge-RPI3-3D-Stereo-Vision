@@ -41,14 +41,25 @@
 ### 3.3 데이터 안정화 필터링
 저해상도 연산 시 발생하는 거리 수치의 요동(Jittering) 현상을 제어하기 위해 관심 영역(ROI)의 중앙값(Median)을 추출하고, 지수 이동 평균(EMA) 필터를 적용하여 데이터를 평활화(Smoothing)하였습니다.
 
+39cm 및 57cm 지점에서 실측 거리와 대조한 결과, 거리 측정 오차는 약 ±1~2cm로 확인되었습니다. 오차 2cm를 기준으로 한 상대 오차는 각각 약 5.1% 및 3.5%입니다.
+
+<p align="center">
+  <img src="doc/1.jpeg" width="45%" alt="Distance Measurement 39.0cm">
+  <img src="doc/2.jpeg" width="45%" alt="Distance Measurement 57.1cm">
+  <br><em>그림 3. 상이한 거리(39.0cm 및 57.1cm)에서의 실시간 거리 측정 결과</em>
+</p>
+
 ### 3.4 객체 면적 산출 (Dimension Estimation)
 산출된 거리 데이터를 바탕으로 카메라의 시야각(FOV) 비례식을 융합하여, 대상 객체의 물리적 가로 및 세로 길이(cm)를 실시간으로 추정합니다.
 
 <p align="center">
   <img src="doc/거리와물건측정1.png" width="45%" alt="Dimension Scan 1">
   <img src="doc/거리와물건측정2.png" width="45%" alt="Dimension Scan 2">
-  <br><em>그림 3. 상이한 거리(29.3cm 및 30.0cm)에서의 객체 물리 면적 실시간 추정 결과</em>
+  <br><em>그림 4. 유사 거리 조건(29.3cm 및 30.0cm)에서의 객체 가로·세로 길이 실시간 추정 결과</em>
 </p>
+
+### 3.5 3D 점군 추출 (Point Cloud Export)
+시차 맵의 각 픽셀을 핀홀 카메라 모델($X = (u - c_x) \cdot Z / f$, $Y = (v - c_y) \cdot Z / f$)에 따라 3차원 좌표로 변환하고, 색상 정보와 함께 `.ply` 형식으로 저장합니다. 변환 과정은 시차를 알고 있는 합성 영상으로 검증하였으며, 실제 카메라 환경에서의 점군 정확도 평가는 향후 과제입니다.
 
 ## 4. 퀵 스타트 (Quick Start)
 
@@ -77,8 +88,15 @@ ls -l /dev/video*
 python3 capture_images.py
 python3 compute_calib.py
 
-# 3. 객체 면적 추정 스캐너 구동 (웹 스트리밍 서버)
+# 3. 실시간 측정 서버 구동 (웹 스트리밍, 아래 두 프로그램 중 하나를 선택하여 실행)
+# 3-1. 거리 측정 (그림 3)
 python3 live_dimension_scanner.py
+
+# 3-2. 거리 측정 및 객체 가로·세로 길이 추정 (그림 4)
+python3 live_distance_radar.py
+
+# 4. 3D 점군 추출 (.ply 파일 저장, 3번 서버를 종료한 후 실행)
+python3 export_point_cloud.py --output point_cloud.ply
 ```
 
 * **원격 관제망 접속:** 시스템 구동 후, 동일 네트워크에 접속된 PC의 웹 브라우저를 통해 `http://[라즈베리파이IP]:5000` 에 접속하면 실시간 심도 맵 및 면적 추정 결과를 모니터링할 수 있습니다.
